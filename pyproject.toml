@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mockforge"
+version = "1.0.0"
+description = "Zero-dependency Python CLI for instant mock API servers — define your API in YAML/JSON, get a running server in seconds"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "gitstq", email = "gitstq@users.noreply.github.com" }]
+keywords = [
+    "mock", "api", "server", "testing", "development",
+    "yaml", "json", "openapi", "rest", "http", "cli"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Testing :: Mocking",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+dependencies = []  # Zero mandatory dependencies!
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+mockforge = "mockforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/mockforge"
+Repository = "https://github.com/gitstq/mockforge"
+"Bug Tracker" = "https://github.com/gitstq/mockforge/issues"
+Documentation = "https://github.com/gitstq/mockforge#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mockforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["mockforge"]
+omit = ["tests/*"]
